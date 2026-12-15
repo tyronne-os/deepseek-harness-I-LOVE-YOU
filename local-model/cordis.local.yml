@@ -1,0 +1,13 @@
+# Overlay: send the harness to a local llama-server (Messages API) running the uncensored 9B model.
+# Use with: DEEPSEEK_BASE_URL=http://127.0.0.1:8080 DEEPSEEK_API_KEY=local pnpm dsh --profile headless --patch local-model/cordis.local.yml "task"
+- id: llm-deepseek
+  config:
+    reasoningEffort: 'off'      # skip long thinking; 4 tokens/s on CPU makes thinking very slow
+    maxTokens: 4096             # the default 256,000 cap is meant for the hosted API
+    defaultContextWindow: 32768 # must not exceed llama-server's -c value
+    models:
+      - id: local-heretic-9b
+        name: Local heretic 9B (uncensored)
+        description: DeepSeek-V4-Pro distill on Qwen3.5 9B, abliterated, running on llama-server.
+        contextWindow: 32768
+        maxTokens: 4096
